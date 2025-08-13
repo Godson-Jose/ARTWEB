@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Art Gallery Assignment</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #f8f9fa; 
+            background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        nav.navbar { margin-bottom: 20px; }
+        /* Section transitions */
+        section {
+            display: none;
+            min-height: 70vh;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            will-change: opacity, transform;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        section.active {
+            display: flex !important;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        section.fading {
+            opacity: 0 !important;
+            transform: translateY(30px) scale(0.95) !important;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        img { max-width: 100%; height: auto; }
+        .navbar-nav { margin-left: auto; }
+
+        /* Gallery captions */
+        .gallery-caption {
+            background: rgba(0,0,0,0.65);
+            color: #fff;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-shadow: 1px 1px 4px #000;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+
+        /* Image zoom selection */
+        .img-select {
+            transition: transform 0.3s cubic-bezier(.4,0,.2,1), 
+                        box-shadow 0.3s cubic-bezier(.4,0,.2,1);
+            cursor: pointer;
+            will-change: transform, box-shadow;
+        }
+        .img-select.selected {
+            transform: scale(1.1);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+            z-index: 2;
+            border: 4px solid #0d6efd;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+        
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container">
+    <a class="navbar-brand" href="#" onclick="showPage('home')">Art Gallery</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <div class="navbar-nav ms-auto">
+        <a class="btn btn-outline-primary me-2" href="#" onclick="showPage('login')">Login</a>
+        <a class="btn btn-primary" href="#" onclick="showPage('signup')">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<section id="home" class="active container text-center">
+    <div class="p-4 rounded-4 shadow" style="background: rgba(255,255,255,0.85); max-width: 700px;">
+        <h1 class="mb-3">Welcome to the Art Gallery</h1>
+        <p class="lead">Explore a curated collection of world-famous paintings and discover the stories and artists behind each masterpiece.</p>
+        <p>Our gallery features works from renowned artists such as Van Gogh, Monet, Renoir, Cézanne, and Degas. Click "View Gallery" to start your journey through art history, or sign up to save your favorites!</p>
+        <button class="btn btn-success mt-3" onclick="showPage('gallery')">View Gallery</button>
+    </div>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="container text-center">
+    <div class="w-100" style="max-width:400px;">
+        <h2>Login</h2>
+        <form onsubmit="return false;">
+            <div class="mb-3 text-start">
+                <label>Email</label>
+                <input type="email" class="form-control">
+            </div>
+            <div class="mb-3 text-start">
+                <label>Password</label>
+                <input type="password" class="form-control">
+            </div>
+            <button class="btn btn-primary w-100">Login</button>
+        </form>
+    </div>
+</section>
+
+<!-- SIGNUP PAGE -->
+<section id="signup" class="container text-center">
+    <div class="w-100" style="max-width:400px;">
+        <h2>Sign Up</h2>
+        <form onsubmit="return false;">
+            <div class="mb-3 text-start">
+                <label>Full Name</label>
+                <input type="text" class="form-control">
+            </div>
+            <div class="mb-3 text-start">
+                <label>Email</label>
+                <input type="email" class="form-control">
+            </div>
+            <div class="mb-3 text-start">
+                <label>Password</label>
+                <input type="password" class="form-control">
+            </div>
+            <button class="btn btn-primary w-100">Create Account</button>
+        </form>
+    </div>
+</section>
+
+<!-- GALLERY PAGE -->
+<section id="gallery" class="container">
+    <h2>Gallery</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <img src="https://th.bing.com/th/id/OIP.4xWJauU66lQB9Om9z8hcqQHaF3?w=236&h=188&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="img-fluid img-select" onclick="showPage('piece1')">
+            <p class="gallery-caption">The Starry Night - Vincent van Gogh</p>
+        </div>
+        <div class="col-md-4">
+            <img src="https://th.bing.com/th/id/OIP.r4C44IqMunhTZK4wCRwpLQHaFK?w=252&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="img-fluid img-select" onclick="showPage('piece2')">
+            <p class="gallery-caption">Water Lilies - Claude Monet</p>
+        </div>
+        <div class="col-md-4">
+            <img src="https://th.bing.com/th/id/OIP.cWbXU9eG_MhibMLwHCFkJAHaFa?w=240&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="img-fluid img-select" onclick="showPage('piece3')">
+            <p class="gallery-caption">Dance at Le Moulin - Pierre-Auguste Renoir</p>
+        </div>
+        <div class="col-md-4">
+            <img src="https://th.bing.com/th/id/OIP.GCMRGwWuDLZXkfEnq-NWqgHaFe?w=262&h=193&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="img-fluid img-select" onclick="showPage('piece4')">
+            <p class="gallery-caption">The Card Players - Paul Cézanne</p>
+        </div>
+        <div class="col-md-4">
+            <img src="https://th.bing.com/th/id/OIP.HqsGaNY3vnmoEFgUchlkzwHaIm?w=161&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="img-fluid img-select" onclick="showPage('piece5')">
+            <p class="gallery-caption">The Ballet Class - Edgar Degas</p>
+        </div>
+    </div>
+</section>
+
+<!-- PIECE 1 -->
+<section id="piece1" class="container">
+    <div class="w-100 text-start mt-3">
+        <button class="btn btn-secondary mb-3" onclick="showPage('gallery')">Back to Gallery</button>
+    </div>
+    <div class="p-4 rounded-4 shadow" style="background: rgba(255,255,255,0.95); max-width: 700px;">
+        <h2>The Starry Night</h2>
+        <img src="https://th.bing.com/th/id/OIP.4xWJauU66lQB9Om9z8hcqQHaF3?w=236&h=188&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="img-fluid mb-3">
+        <p><strong>Artist:</strong> Vincent van Gogh</p>
+        <p><strong>Art Movement:</strong> Post-Impressionism</p>
+        <p><strong>Year:</strong> 1889</p>
+        <p><strong>Lifespan:</strong> 1853–1890</p>
+        <p><strong>Famous Works:</strong> Sunflowers, Café Terrace at Night, Irises</p>
+        <p><strong>About the Artist:</strong> Vincent van Gogh was a Dutch Post-Impressionist painter known for his expressive use of color and bold brushwork. Despite struggling with mental health, he produced over 2,000 artworks in his lifetime and is now considered one of the most influential figures in Western art history.</p>
+        <p><strong>About the Painting:</strong> "The Starry Night" is Van Gogh's most famous work, painted during his stay at the asylum of Saint-Paul-de-Mausole. The swirling sky and vibrant colors reflect his emotional turmoil and fascination with the night.</p>
+        <p><strong>Quote:</strong> <em>"I dream my painting and I paint my dream."</em></p>
+        <p><strong>Fun Fact:</strong> Van Gogh painted this masterpiece from memory during the day, not at night!</p>
+    </div>
+</section>
+
+<!-- PIECE 2 -->
+<section id="piece2" class="container">
+    <div class="w-100 text-start mt-3">
+        <button class="btn btn-secondary mb-3" onclick="showPage('gallery')">Back to Gallery</button>
+    </div>
+    <div class="p-4 rounded-4 shadow" style="background: rgba(255,255,255,0.95); max-width: 700px;">
+        <h2>Water Lilies</h2>
+        <img src="https://th.bing.com/th/id/OIP.r4C44IqMunhTZK4wCRwpLQHaFK?w=252&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="img-fluid mb-3">
+        <p><strong>Artist:</strong> Claude Monet</p>
+        <p><strong>Nationality:</strong> French</p>
+        <p><strong>Art Movement:</strong> Impressionism</p>
+        <p><strong>Year:</strong> 1916</p>
+        <p><strong>About the Artist:</strong> Claude Monet was a founder of French Impressionist painting. He is best known for his landscape paintings and his studies of light and color, especially in his garden at Giverny.</p>
+        <p><strong>About the Painting:</strong> "Water Lilies" is part of a series of approximately 250 paintings by Monet, capturing the beauty and tranquility of his water garden. The series is celebrated for its vibrant colors and impressionistic style.</p>
+        <p><strong>Fun Fact:</strong> Monet had a special Japanese-style bridge built in his garden, which appears in many of his water lily paintings.</p>
+    </div>
+</section>
+
+<!-- PIECE 3 -->
+<section id="piece3" class="container">
+    <div class="w-100 text-start mt-3">
+        <button class="btn btn-secondary mb-3" onclick="showPage('gallery')">Back to Gallery</button>
+    </div>
+    <div class="p-4 rounded-4 shadow" style="background: rgba(255,255,255,0.95); max-width: 700px;">
+        <h2>Dance at Le Moulin</h2>
+        <img src="https://th.bing.com/th/id/OIP.cWbXU9eG_MhibMLwHCFkJAHaFa?w=240&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="img-fluid mb-3">
+        <p><strong>Artist:</strong> Pierre-Auguste Renoir</p>
+        <p><strong>Nationality:</strong> French</p>
+        <p><strong>Art Movement:</strong> Impressionism</p>
+        <p><strong>Year:</strong> 1876</p>
+        <p><strong>About the Artist:</strong> Pierre-Auguste Renoir was a leading French Impressionist painter, famous for his vibrant light and saturated color, often focusing on people in intimate and candid compositions.</p>
+        <p><strong>About the Painting:</strong> "Dance at Le Moulin de la Galette" captures the lively atmosphere of a popular dance garden in Montmartre, Paris, filled with movement, light, and joy.</p>
+        <p><strong>Fun Fact:</strong> Many of Renoir's friends and fellow artists appear as models in this painting!</p>
+    </div>
+</section>
+
+<!-- PIECE 4 -->
+<section id="piece4" class="container">
+    <div class="w-100 text-start mt-3">
+        <button class="btn btn-secondary mb-3" onclick="showPage('gallery')">Back to Gallery</button>
+    </div>
+    <div class="p-4 rounded-4 shadow" style="background: rgba(255,255,255,0.95); max-width: 700px;">
+        <h2>The Card Players</h2>
+        <img src="https://th.bing.com/th/id/OIP.GCMRGwWuDLZXkfEnq-NWqgHaFe?w=262&h=193&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="img-fluid mb-3">
+        <p><strong>Artist:</strong> Paul Cézanne</p>
+        <p><strong>Nationality:</strong> French</p>
+        <p><strong>Art Movement:</strong> Post-Impressionism</p>
+        <p><strong>Year:</strong> 1895</p>
+        <p><strong>About the Artist:</strong> Paul Cézanne was a French Post-Impressionist painter whose work laid the foundations for the transition from 19th-century Impressionism to 20th-century Cubism.</p>
+        <p><strong>About the Painting:</strong> "The Card Players" is a series of oil paintings by Cézanne, depicting Provençal peasants immersed in their card game. The work is known for its quiet intensity and masterful composition.</p>
+        <p><strong>Fun Fact:</strong> Cézanne painted five different versions of "The Card Players," each with a unique arrangement of figures.</p>
+    </div>
+</section>
+
+<!-- PIECE 5 -->
+<section id="piece5" class="container">
+    <div class="w-100 text-start mt-3">
+        <button class="btn btn-secondary mb-3" onclick="showPage('gallery')">Back to Gallery</button>
+    </div>
+    <div class="p-4 rounded-4 shadow" style="background: rgba(255,255,255,0.95); max-width: 700px;">
+        <h2>The Ballet Class</h2>
+        <img src="https://th.bing.com/th/id/OIP.HqsGaNY3vnmoEFgUchlkzwHaIm?w=161&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" class="img-fluid mb-3">
+        <p><strong>Artist:</strong> Edgar Degas</p>
+        <p><strong>Nationality:</strong> French</p>
+        <p><strong>Art Movement:</strong> Impressionism</p>
+        <p><strong>Year:</strong> 1874</p>
+        <p><strong>About the Artist:</strong> Edgar Degas was a French Impressionist artist famous for his paintings, sculptures, and drawings, especially those depicting dancers and scenes of everyday life.</p>
+        <p><strong>About the Painting:</strong> "The Ballet Class" shows a group of young ballerinas at practice, highlighting Degas's fascination with movement, discipline, and the behind-the-scenes world of dance.</p>
+        <p><strong>Fun Fact:</strong> Degas attended dance classes and rehearsals to sketch real ballerinas, capturing their poses and movements in his art.</p>
+    </div>
+</section>
+
+<script>
+function showPage(pageId) {
+    document.querySelectorAll('section.active').forEach(sec => {
+        sec.classList.remove('active');
+        sec.classList.add('fading');
+        setTimeout(() => {
+            sec.classList.remove('fading');
+            sec.style.display = 'none';
+        }, 600);
+    });
+    const next = document.getElementById(pageId);
+    next.style.display = 'flex';
+    setTimeout(() => next.classList.add('active'), 10);
+    window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
